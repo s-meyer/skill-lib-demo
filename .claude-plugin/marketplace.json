@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "acme-docs",
+  "description": "Acme internal engineering docs, packaged as agent skills for Claude Code, GitHub Copilot, and other SKILL.md-compatible agents.",
+  "owner": {
+    "name": "Acme Platform Team",
+    "email": "platform@acme.example",
+    "url": "https://github.com/acme-corp"
+  },
+  "metadata": {
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "acme-process",
+      "source": "./plugins/acme-process",
+      "description": "How to follow Acme's internal API conventions and service scaffolding process. Use whenever working against Acme's Platform API or creating a new Acme backend service.",
+      "version": "1.0.0",
+      "category": "engineering"
+    }
+  ]
+}

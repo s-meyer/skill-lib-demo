@@ -1,0 +1,12 @@
+{
+  "//": "Drop this into a consuming repo's .claude/settings.json (committed) so the whole team gets the skills with auto-update, without anyone toggling anything.",
+  "extraKnownMarketplaces": {
+    "acme-docs": {
+      "source": { "source": "github", "repo": "acme-corp/acme-docs" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "acme-process@acme-docs": true
+  }
+}

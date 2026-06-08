@@ -1,0 +1,11 @@
+{
+  "//": "Drop into a consuming repo's .claude/settings.json or .github/copilot/settings.json. VS Code prompts team members to install the recommended plugin on first chat.",
+  "extraKnownMarketplaces": {
+    "acme-docs": {
+      "source": { "source": "github", "repo": "acme-corp/acme-docs" }
+    }
+  },
+  "enabledPlugins": {
+    "acme-process@acme-docs": true
+  }
+}

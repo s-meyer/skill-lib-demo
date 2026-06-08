@@ -1,0 +1,57 @@
+name: validate-skills
+
+# Validates manifests and SKILL.md files on every push/PR so a docs change
+# can't ship a broken plugin. Extend with `gh skill publish --dry-run` once the
+# repo is on GitHub (it checks the skills against the Agent Skills spec and
+# verifies remote settings like tag protection).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Manifests are valid JSON
+        run: |
+          for f in .claude-plugin/marketplace.json \
+                   plugins/*/.claude-plugin/plugin.json; do
+            echo "checking $f"
+            python3 -m json.tool "$f" > /dev/null
+          done
+
+      - name: marketplace.json has required fields
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          m = json.load(open(".claude-plugin/marketplace.json"))
+          for key in ("name", "owner", "plugins"):
+              assert key in m, f"marketplace.json missing required field: {key}"
+          print("marketplace.json OK")
+          PY
+
+      - name: Every skill name is kebab-case and matches its directory
+        run: |
+          python3 - <<'PY'
+          import re, sys, pathlib
+          ok = True
+          for skill_md in pathlib.Path("plugins").rglob("skills/*/SKILL.md"):
+              text = skill_md.read_text()
+              m = re.search(r'^name:\s*([^\n]+)', text, re.M)
+              name = m.group(1).strip() if m else ""
+              dirname = skill_md.parent.name
+              if not re.fullmatch(r'[a-z0-9-]+', name):
+                  print(f"BAD name (not kebab-case): {name} in {skill_md}"); ok = False
+              if name != dirname:
+                  print(f"name '{name}' != dir '{dirname}' ({skill_md})"); ok = False
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Shell scripts pass syntax check
+        run: |
+          find plugins -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+          echo "shell syntax OK"

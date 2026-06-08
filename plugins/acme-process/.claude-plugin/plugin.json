@@ -1,0 +1,10 @@
+{
+  "name": "acme-process",
+  "description": "Acme internal API conventions and service scaffolding process, as on-demand agent skills.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Acme Platform Team",
+    "email": "platform@acme.example",
+    "url": "https://github.com/acme-corp"
+  }
+}
